@@ -6,7 +6,7 @@
 
 A lightweight, Alpine-based Docker container for detecting Raspberry Pi devices on your local network using MAC address OUI lookup.
 
-Supports **Pi 1–3** (`B8:27:EB`), **Pi 4** (`DC:A6:32`), and **Pi 5** (`E4:5F:01`).
+Matches every MAC prefix registered to Raspberry Pi, including those used by Pi 4 and Pi 5.
 
 ## Usage
 
@@ -41,13 +41,13 @@ Found 2 Raspberry Pi device(s):
 - `--network host` — to access the host's physical network interface (bridge/NAT modes won't see ARP traffic)
 - `NET_RAW` + `NET_ADMIN` — Linux capabilities needed to craft and send raw packets
 
-## Supported Pi models
+## Detected MAC prefixes
 
-| Model | MAC Prefix |
-|---|---|
-| Raspberry Pi 1, 2, 3 | `B8:27:EB` |
-| Raspberry Pi 4 | `DC:A6:32` |
-| Raspberry Pi 5 | `E4:5F:01` |
+All prefixes assigned to Raspberry Pi in the [IEEE OUI registry](https://standards-oui.ieee.org/oui/oui.csv):
+
+`B8:27:EB`, `DC:A6:32`, `E4:5F:01`, `D8:3A:DD`, `2C:CF:67`, `28:CD:C1`, `88:A2:9E`, `98:FE:54`
+
+A prefix does not reliably identify a specific model. Other Raspberry Pi hardware, such as the Pico W, may also be listed.
 
 ## License
 

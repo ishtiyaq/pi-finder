@@ -2,8 +2,8 @@
 
 set -euo pipefail
 
-# Raspberry Pi OUI prefixes (B8:27:EB = Pi 1-3, DC:A6:32 = Pi 4, E4:5F:01 = Pi 5)
-RPI_OUI_PATTERN="\s(b8:27:eb|dc:a6:32|e4:5f:01)"
+# All OUI prefixes registered to Raspberry Pi (https://standards-oui.ieee.org/oui/oui.csv)
+RPI_OUI_PATTERN="[[:space:]](b8:27:eb|dc:a6:32|e4:5f:01|d8:3a:dd|2c:cf:67|28:cd:c1|88:a2:9e|98:fe:54)"
 
 echo "Looking for Raspberry Pi devices on local network..."
 
@@ -17,7 +17,13 @@ if [[ $EUID -ne 0 ]]; then
     echo "Warning: arp-scan may require sudo for accurate results." >&2
 fi
 
-output=$(arp-scan --localnet 2>/dev/null | grep -Pi "$RPI_OUI_PATTERN")
+if ! scan=$(arp-scan --localnet --ignoredups --plain); then
+    echo "Error: arp-scan failed (see message above)." >&2
+    exit 1
+fi
+
+# grep exits 1 when nothing matches, which is fine; anything higher is a real error
+output=$(grep -Ei "$RPI_OUI_PATTERN" <<< "$scan") || [[ $? -eq 1 ]] || exit 1
 
 if [[ -z "$output" ]]; then
     echo "No Raspberry Pi found."
