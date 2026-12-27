@@ -3,7 +3,7 @@ FROM alpine:3.23.4
 LABEL maintainer="Ishtiyaq Husain" \
       description="Pi-finder: Alpine-based tool to detect Raspberry Pi devices on the local network." \
       vendor="Ishtiyaq Husain" \
-      version="0.0.3"
+      version="0.0.4"
 
 RUN apk add --no-cache arp-scan bash grep
 
